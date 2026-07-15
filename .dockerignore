@@ -1,3 +1,6 @@
 node_modules
 dist
 .git
+# O Pixel entra pelo build arg. Um .env local não deve ir junto na imagem.
+.env
+.env.*

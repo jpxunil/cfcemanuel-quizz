@@ -8,13 +8,26 @@ Anúncio → WhatsApp o Meta só consegue medir o clique. Quem virou lead de ver
 
 ## Configurar o Pixel (obrigatório antes de subir)
 
-O ID do Pixel entra no build. Rode com a variável:
+`VITE_META_PIXEL_ID` é a **única** variável do projeto. Sem ela a página funciona, mas não mede nada.
+
+Passe direto na linha de comando:
 
 ```bash
 VITE_META_PIXEL_ID=1234567890 docker compose up -d --build
 ```
 
+Ou, pra não repetir o ID toda vez, crie um `.env` na raiz (não vai pro git):
+
+```bash
+cp .env.example .env   # preencha VITE_META_PIXEL_ID
+docker compose up -d --build
+```
+
+O `.env` é lido automaticamente tanto pelo `docker compose` (vira build arg) quanto pelo `npm run dev` / `npm run build` (Vite). No Easypanel não se usa `.env`: o ID vai em **Environment**, veja a seção de deploy.
+
 Site fica em `http://localhost:8080`.
+
+> O ID entra no **build**, não em tempo de execução. Ao trocar o valor, refaça o build — reiniciar o container não adianta.
 
 ## Eventos disparados no Pixel
 
